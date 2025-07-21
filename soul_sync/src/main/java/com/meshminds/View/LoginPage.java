@@ -106,7 +106,7 @@ public class LoginPage extends Application{
                 Scene sc = new Scene(layout);
 
                 mystage.setWidth(1550);
-                mystage.setHeight(825);
+                mystage.setHeight(850);
                 mystage.setResizable(true);
                 mystage.setScene(sc);
                 LoginPageScene = sc;

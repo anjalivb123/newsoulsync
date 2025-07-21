@@ -45,11 +45,11 @@ public class Events {
         title.setFont(Font.font("Arial", FontWeight.SEMI_BOLD, 24));
 
         VBox card1 = createEventCard("21", "4",
-                "assets\\Images\\Homepage\\exibition.jpg", "Art&Craft", "Orphanage Title", "Pune", "21/4/2024 ",
+                "assets\\Images\\Homepage\\Eventsartcarft.jpg", "Art&Craft", "Orphanage Title", "Pune", "21/4/2024 ",
                 "12.30-5.30pm",
                 "50Rs", "Come &Visit to our Exhibition &Contribute");
         VBox card2 = createEventCard("21", "4",
-                "assets\\Images\\Homepage\\exibition.jpg", "Art&Craft", "Orphanage Title", "Pune", "21/4/2024 ",
+                "assets\\Images\\Homepage\\images (3).jpeg", "Art&Craft", "Orphanage Title", "Pune", "21/4/2024 ",
                 "12.30-5.30pm",
                 "50Rs", "Come &Visit to our Exhibition &Contribute");
         VBox card3 = createEventCard("21", "4",
@@ -77,8 +77,8 @@ public class Events {
 
         // Corrected call for the first card using createEventCardWithImage
         cardsGrid.add(createEventCardWithImage(
-                "assets\\Images\\Homepage\\old age.png", // Example image URL
-                "Story Time for Seniors",
+                "assets\\Images\\Homepage\\Birthday.jpg", // Example image URL
+                "Birthday With Orphans",
                 "Bringing joy through storytelling at the retirement home"
         ), 0, 0);
 
@@ -125,6 +125,8 @@ public class Events {
         // Event image
         ImageView eventImage = new ImageView(new String(imageUrl));
         eventImage.setFitHeight(350);
+        eventImage.setFitWidth(400);
+        eventImage.setPreserveRatio(false);
 
         Label categoryLabel = new Label(category);
         categoryLabel.setStyle("-fx-background-color: rgba(187, 6, 130, 1); -fx-text-fill: rgba(255, 255, 255, 1);");
