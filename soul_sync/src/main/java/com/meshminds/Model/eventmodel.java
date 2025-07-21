@@ -1,3 +1,5 @@
+package com.meshminds.Model;
+
 public class eventmodel{
 private String name_organizer;
 private String contact_organizer;

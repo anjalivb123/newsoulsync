@@ -4,10 +4,7 @@ import com.meshminds.Controller.SignInController;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-<<<<<<< HEAD
-=======
 //import javafx.scene.Node;
->>>>>>> 9047abdf78330e85df55e70fc9dcba78a9a87166
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
