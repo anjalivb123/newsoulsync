@@ -26,7 +26,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class HomePage {
-      Scene HomeScene, EventScene;
+      Scene HomeScene, EventScene,fundraisescene;
         Stage HomeStage;
 
         public void setHomeScene(Scene homeScene) {
@@ -54,7 +54,7 @@ public class HomePage {
                 animatedText.setFont(Font.font("Inter", FontWeight.BOLD, 40));
 
                 VBox textContainer = new VBox(animatedText);
-                textContainer.setPadding(new Insets(30, 0, 0, 30)); // Add padding from top-left
+                //textContainer.setPadding(new Insets(20, 0, 0, 20)); // Add padding from top-left
                 StackPane.setAlignment(textContainer, Pos.TOP_LEFT); // Align VBox in StackPane
 
                 // StackPane with image and text
@@ -515,6 +515,10 @@ public class HomePage {
                 nav4.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
                 Text nav5 = new Text("FUNDS RAISE");
                 nav5.setFill(Color.WHITE);
+                nav5.setOnMouseClicked(event -> {
+                        initialize1();
+                        HomeStage.setScene(fundraisescene);
+                });
                 nav5.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
                 Text nav6 = new Text("ABOUT US");
                 nav6.setFill(Color.WHITE);
@@ -545,6 +549,12 @@ public class HomePage {
                 event.setEventstage(HomeStage);
                 EventScene = new Scene(event.createScene(this::handlebtn), 500, 500);
                 event.setEventScene(EventScene);
+        }
+        private void initialize1() {
+                FundRaise fund = new FundRaise();
+                fund.setFundraisestage(HomeStage);
+                fundraisescene = new Scene(fund.createscene(this::handlebtn), 500, 500);
+                fund.setFundraisescene(fundraisescene);
         }
 
         private void handlebtn() {
