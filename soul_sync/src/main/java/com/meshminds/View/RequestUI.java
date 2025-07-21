@@ -1,116 +1,8 @@
-// package com.pranjal.Home;
-
-// import javafx.application.Application;
-// import javafx.geometry.Insets;
-// import javafx.geometry.Pos;
-// import javafx.scene.Scene;
-// import javafx.scene.control.*;
-// import javafx.scene.layout.*;
-// import javafx.scene.paint.Color;
-// import javafx.scene.text.Font;
-// import javafx.stage.Stage;
-
-// public class RequestUI extends Application {
-
-//     @Override
-//     public void start(Stage primaryStage) {
-//         VBox root = new VBox(10);
-//         root.setPadding(new Insets(20));
-
-//         // Title
-//         Label title = new Label("Request Management");
-//         title.setFont(Font.font("Arial", 24));
-//         Label subtitle = new Label("Manage orphanage and old age home registration requests");
-//         subtitle.setFont(Font.font("Arial", 14));
-//         subtitle.setTextFill(Color.GRAY);
-
-//         VBox headingBox = new VBox(5, title, subtitle);
-
-//         // Tab Buttons
-//         HBox tabBox = new HBox(10);
-//         ToggleGroup toggleGroup = new ToggleGroup();
-//         ToggleButton allBtn = new ToggleButton("All Requests");
-//         ToggleButton pendingBtn = new ToggleButton("Pending Requests");
-//         ToggleButton acceptedBtn = new ToggleButton("Accepted Requests");
-
-//         allBtn.setToggleGroup(toggleGroup);
-//         pendingBtn.setToggleGroup(toggleGroup);
-//         acceptedBtn.setToggleGroup(toggleGroup);
-//         allBtn.setSelected(true);
-
-//         tabBox.getChildren().addAll(allBtn, pendingBtn, acceptedBtn);
-
-//         // Cards Layout
-//         GridPane cardGrid = new GridPane();
-//         cardGrid.setHgap(20);
-//         cardGrid.setVgap(20);
-//         cardGrid.setPadding(new Insets(10));
-
-//         // Sample card data
-//         String[][] data = {
-//                 {"Sunshine Orphanage", "123 Oak Street, Springfield, IL 62701", "Verified"},
-//                 {"Hope Children’s Home", "456 Pine Avenue, Chicago, IL 60614", "Pending Verification"},
-//                 {"Golden Years Care Home", "789 Maple Drive, Peoria, IL 61814", "Verified"},
-//                 {"Little Angels Orphanage", "321 Elm Street, Rockford, IL 61107", "Pending Verification"},
-//                 {"Peaceful Senior Living", "654 Cedar Lane, Aurora, IL 60508", "Documents Missing"},
-//                 {"Rainbow Children’s Center", "987 Birch Road, Joliet, IL 60435", "Verified"}
-//         };
-
-//         // Generate Cards
-//         for (int i = 0; i < data.length; i++) {
-//             VBox card = createCard(data[i][0], data[i][1], data[i][2]);
-//             int col = i % 3;
-//             int row = i / 3;
-//             cardGrid.add(card, col, row);
-//         }
-
-//         root.getChildren().addAll(headingBox, tabBox, cardGrid);
-
-//         Scene scene = new Scene(root, 1000, 700);
-//         primaryStage.setScene(scene);
-//         primaryStage.setTitle("Request Management");
-//         primaryStage.show();
-//     }
-
-//     private VBox createCard(String name, String address, String status) {
-//         Label nameLabel = new Label(name);
-//         nameLabel.setFont(Font.font("Arial", 16));
-//         nameLabel.setStyle("-fx-font-weight: bold;");
-
-//         Label addressLabel = new Label("📍 " + address);
-//         addressLabel.setTextFill(Color.GRAY);
-
-//         Label statusLabel = new Label("• " + status);
-//         if (status.toLowerCase().contains("verified")) {
-//             statusLabel.setTextFill(Color.GREEN);
-//         } else if (status.toLowerCase().contains("pending")) {
-//             statusLabel.setTextFill(Color.ORANGE);
-//         } else {
-//             statusLabel.setTextFill(Color.RED);
-//         }
-
-//         HBox btnBox = new HBox(10);
-//         btnBox.setAlignment(Pos.CENTER_RIGHT);
-
-//         Button acceptBtn = new Button("Accept");
-//         Button rejectBtn = new Button("Reject");
-//         btnBox.getChildren().addAll(acceptBtn, rejectBtn);
-
-//         VBox card = new VBox(8, nameLabel, addressLabel, statusLabel, btnBox);
-//         card.setPadding(new Insets(15));
-//         card.setStyle("-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-background-radius: 8; -fx-border-radius: 8;");
-//         card.setPrefWidth(280);
-//         card.setEffect(new javafx.scene.effect.DropShadow(5, Color.rgb(200, 200, 200, 0.3)));
-
-//         return card;
-//     }
-
-// }
 
 // package com.pranjal.Home;
 
 package com.meshminds.View;
-import com.meshminds.View.DashBoard;
+
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -538,26 +430,26 @@ public class RequestUI extends Application {
     // return sidebar;
     // }
 
-    private HBox createSidebarItem(String text, String emoji, Runnable onClick) {
-        // Label iconPlaceholder = new Label("🔹"); // Use emoji or image icon if needed
-        // iconPlaceholder.setTextFill(Color.WHITE);
-        // iconPlaceholder.setFont(Font.font(24));
+    // private HBox createSidebarItem(String text, String emoji, Runnable onClick) {
+    //     // Label iconPlaceholder = new Label("🔹"); // Use emoji or image icon if needed
+    //     // iconPlaceholder.setTextFill(Color.WHITE);
+    //     // iconPlaceholder.setFont(Font.font(24));
 
-        Label iconLabel = new Label(emoji);
-        iconLabel.setTextFill(Color.WHITE);
-        iconLabel.setFont(Font.font(20));
+    //     Label iconLabel = new Label(emoji);
+    //     iconLabel.setTextFill(Color.WHITE);
+    //     iconLabel.setFont(Font.font(20));
 
-        Label label = new Label(text);
-        label.setTextFill(Color.WHITE);
-        label.setFont(Font.font("Arial", 18));
+    //     Label label = new Label(text);
+    //     label.setTextFill(Color.WHITE);
+    //     label.setFont(Font.font("Arial", 18));
 
-        HBox item = new HBox(10, iconLabel, label);
-        item.setAlignment(Pos.CENTER_LEFT);
+    //     HBox item = new HBox(10, iconLabel, label);
+    //     item.setAlignment(Pos.CENTER_LEFT);
 
-        item.setOnMouseClicked(e -> onClick.run()); // Add click event
-        item.setStyle("-fx-cursor: hand;");
-        return item;
-    }
+    //     item.setOnMouseClicked(e -> onClick.run()); // Add click event
+    //     item.setStyle("-fx-cursor: hand;");
+    //     return item;
+    // }
 
     // private HBox createSidebarItem(String text, String emoji, Runnable onClick) {
     // Label iconLabel = new Label(emoji);
@@ -605,13 +497,13 @@ public class RequestUI extends Application {
     // stage.show();
     // }
 
-    private VBox createDashboardPage() {
-        DashBoard dash = new DashBoard();
-        VBox box = new VBox(new Label("📊 Dashboard Page"));
-        box.setAlignment(Pos.CENTER);
-        box.setPadding(new Insets(40));
-        return box;
-    }
+    // private VBox createDashboardPage() {
+    //     DashBoard dash = new DashBoard();
+    //     VBox box = new VBox(new Label("📊 Dashboard Page"));
+    //     box.setAlignment(Pos.CENTER);
+    //     box.setPadding(new Insets(40));
+    //     return box;
+    // }
 
     // private VBox createManagementPage() {
     // VBox box = new VBox(new Label("🛠️ Management Page"));
@@ -639,14 +531,14 @@ public class RequestUI extends Application {
                 "-fx-background-radius: 0 10px 10px 0;"); // Rounded right corners
     }
 
-    private void applyNavItemStyles(Label label) {
-        label.setFont(Font.font("System", 16)); // Default system font, 16px
-        label.setTextFill(Color.WHITE);
-        label.setPadding(new Insets(8, 15, 8, 15));
-        label.setStyle("-fx-background-radius: 8px;");
-        // Add hover effect using event handlers
-        label.setOnMouseEntered(e -> label.setStyle("-fx-background-color: #374151; -fx-background-radius: 8px;"));
-        label.setOnMouseExited(e -> label.setStyle("-fx-background-color: transparent; -fx-background-radius: 8px;"));
-    }
+    // private void applyNavItemStyles(Label label) {
+    //     label.setFont(Font.font("System", 16)); // Default system font, 16px
+    //     label.setTextFill(Color.WHITE);
+    //     label.setPadding(new Insets(8, 15, 8, 15));
+    //     label.setStyle("-fx-background-radius: 8px;");
+    //     // Add hover effect using event handlers
+    //     label.setOnMouseEntered(e -> label.setStyle("-fx-background-color: #374151; -fx-background-radius: 8px;"));
+    //     label.setOnMouseExited(e -> label.setStyle("-fx-background-color: transparent; -fx-background-radius: 8px;"));
+    // }
 
 }
