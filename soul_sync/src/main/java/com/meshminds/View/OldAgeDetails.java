@@ -1,34 +1,36 @@
 package com.meshminds.View;
 
-import javafx.application.Application;
+//import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
+//import javafx.scene.Scene;
 import javafx.scene.control.*;
 //import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 //import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import javafx.stage.Stage;
+//import javafx.stage.Stage;
 
-public class OldAgeDetails extends Application {
+public class OldAgeDetails {
 
-    @Override
-    public void start(Stage primaryStage) {
+    HomePage homePage = new HomePage();
 
-        primaryStage.setTitle("Old Age Home Profile Setup");
+    public ScrollPane getOldAgeDetailsPane() {
+
+        HBox navBar = homePage.createNavbar();
+
         VBox main = new VBox(20);
         main.setPadding(new Insets(20));
         main.setStyle("-fx-background-color: rgba(255,255,255,1);");
 
         main.getChildren().addAll(
+                navBar,
                 createAdditionalDetailsSection(),
                 createFacilitiesSection(),
                 createGallerySection(),
                 createReviewSection(),
-                createEventsSection()
-        );
+                createEventsSection());
 
         HBox main_Hb = new HBox(main);
         main_Hb.setAlignment(Pos.TOP_CENTER);
@@ -39,9 +41,7 @@ public class OldAgeDetails extends Application {
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
-        Scene scene = new Scene(scrollPane, 1000, 800);
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        return scrollPane;
     }
 
     private VBox createAdditionalDetailsSection() {
@@ -93,7 +93,7 @@ public class OldAgeDetails extends Application {
         grid.add(orgDescBox, 0, 1, 2, 1);
 
         VBox missionBox = new VBox(5);
-        //missionBox.setStyle("-fx-border-radius: 10; -fx-background-radius: 10");
+        // missionBox.setStyle("-fx-border-radius: 10; -fx-background-radius: 10");
         Label missionLabel = new Label("Organization Mission");
         missionLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
         TextArea missionArea = new TextArea();
@@ -110,8 +110,10 @@ public class OldAgeDetails extends Application {
         submitBtn.setPrefHeight(40);
         editBtn.setPrefWidth(120);
         editBtn.setPrefHeight(40);
-        submitBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
-        editBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        submitBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        editBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
 
         HBox btnBox = new HBox(10, editBtn, submitBtn);
         btnBox.setAlignment(Pos.CENTER_RIGHT);
@@ -134,7 +136,8 @@ public class OldAgeDetails extends Application {
         for (int i = 0; i < 2; i++) {
             VBox facilityCard = new VBox(10);
             facilityCard.setPrefSize(200, 250);
-            facilityCard.setStyle("-fx-background-color: white; -fx-border-color: rgba(224, 224, 224, 1); -fx-border-radius: 10; -fx-background-radius: 10;");
+            facilityCard.setStyle(
+                    "-fx-background-color: white; -fx-border-color: rgba(224, 224, 224, 1); -fx-border-radius: 10; -fx-background-radius: 10;");
             facilityCard.setPadding(new Insets(10));
             facilityCard.setAlignment(Pos.TOP_CENTER);
 
@@ -155,8 +158,9 @@ public class OldAgeDetails extends Application {
             nameBox.getChildren().addAll(nameLabel, facilityName);
 
             Button uploadBtn = new Button("Upload Image");
-            uploadBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
-            //uploadBtn.setMaxWidth(Double.MAX_VALUE);
+            uploadBtn.setStyle(
+                    "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+            // uploadBtn.setMaxWidth(Double.MAX_VALUE);
             uploadBtn.setMaxWidth(120);
             uploadBtn.setPrefHeight(40);
 
@@ -165,7 +169,8 @@ public class OldAgeDetails extends Application {
         }
 
         Button addFacilityBtn = new Button("+ Add Facility");
-        addFacilityBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        addFacilityBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
         addFacilityBtn.setMaxWidth(120);
         addFacilityBtn.setPrefHeight(40);
 
@@ -207,7 +212,8 @@ public class OldAgeDetails extends Application {
         }
 
         Button uploadGalleryBtn = new Button("+ Upload Image");
-        uploadGalleryBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        uploadGalleryBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
         uploadGalleryBtn.setMaxWidth(120);
         uploadGalleryBtn.setPrefHeight(40);
 
@@ -247,8 +253,9 @@ public class OldAgeDetails extends Application {
         Label uploadLabel = new Label("Reviewer Image");
         uploadLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
         Button uploadBtn = new Button("Upload Image");
-        uploadBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
-        //uploadBtn.setMaxWidth(Double.MAX_VALUE);
+        uploadBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        // uploadBtn.setMaxWidth(Double.MAX_VALUE);
         uploadBtn.setMaxWidth(120);
         uploadBtn.setPrefHeight(40);
         uploadBox.getChildren().addAll(uploadLabel, uploadBtn);
@@ -268,7 +275,8 @@ public class OldAgeDetails extends Application {
         reviewForm.add(messageBox, 0, 1, 2, 1);
 
         Button addReviewBtn = new Button("+ Add Review");
-        addReviewBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        addReviewBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
         addReviewBtn.setMaxWidth(120);
         addReviewBtn.setPrefHeight(40);
 
@@ -295,15 +303,17 @@ public class OldAgeDetails extends Application {
         col2.setPercentWidth(50);
         formGrid.getColumnConstraints().addAll(col1, col2);
 
-        VBox eventNameBox = new VBox(5);
-        Label eventNameLabel = new Label("Event Name");
+        // Event Category
+        VBox eventCategoryBox = new VBox(5);
+        Label eventNameLabel = new Label("Event Category");
         eventNameLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
-        TextField eventNameField = new TextField();
-        eventNameField.setPrefHeight(40);
-        eventNameField.setStyle("-fx-border-radius: 10; -fx-background-radius: 10");
-        eventNameField.setPromptText("Enter event name");
-        eventNameBox.getChildren().addAll(eventNameLabel, eventNameField);
+        TextField eventCategoryField = new TextField();
+        eventCategoryField.setPrefHeight(40);
+        eventCategoryField.setStyle("-fx-border-radius: 10; -fx-background-radius: 10");
+        eventCategoryField.setPromptText("Enter event name");
+        eventCategoryBox.getChildren().addAll(eventNameLabel, eventCategoryField);
 
+        // Event Date
         VBox dateBox = new VBox(5);
         Label dateLabel = new Label("Event Date");
         dateLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
@@ -313,9 +323,10 @@ public class OldAgeDetails extends Application {
         datePicker.setPromptText("dd-mm-yyyy");
         dateBox.getChildren().addAll(dateLabel, datePicker);
 
-        formGrid.add(eventNameBox, 0, 0);
+        formGrid.add(eventCategoryBox, 0, 0);
         formGrid.add(dateBox, 1, 0);
 
+        // Event Time
         VBox timeBox = new VBox(5);
         Label timeLabel = new Label("Event Time");
         timeLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
@@ -325,13 +336,16 @@ public class OldAgeDetails extends Application {
         timeField.setPromptText("--:--");
         timeBox.getChildren().addAll(timeLabel, timeField);
 
+        // Action Buttons
         HBox actionBtns = new HBox(10);
         Button addEventBtn = new Button("Add Event");
         Button deleteEventBtn = new Button("Delete Event");
-        addEventBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        addEventBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
         addEventBtn.setMaxWidth(120);
         addEventBtn.setPrefHeight(40);
-        deleteEventBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        deleteEventBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
         deleteEventBtn.setMaxWidth(120);
         deleteEventBtn.setPrefHeight(40);
         actionBtns.getChildren().addAll(addEventBtn, deleteEventBtn);
@@ -342,16 +356,40 @@ public class OldAgeDetails extends Application {
         formGrid.add(timeBox, 0, 1);
         formGrid.add(actionBox, 1, 1);
 
-        VBox descBox = new VBox(5);
-        Label descLabel = new Label("Event Description");
-        descLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
-        TextArea descArea = new TextArea();
-        descArea.setStyle("-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: lightgray;");
-        descArea.setPromptText("Describe the event...");
-        descArea.setPrefRowCount(3);
-        descBox.getChildren().addAll(descLabel, descArea);
+        // Location
+        VBox locationBox = new VBox(5);
+        Label locationLabel = new Label("Location");
+        locationLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
+        TextField locationField = new TextField();
+        locationField.setPrefHeight(40);
+        locationField.setStyle("-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: lightgray;");
+        locationField.setPromptText("Enter event location");
+        locationBox.getChildren().addAll(locationLabel, locationField);
 
-        formGrid.add(descBox, 0, 2, 2, 1);
+        formGrid.add(locationBox, 0, 2, 2, 1);
+
+        // Entry Fees
+        VBox feeBox = new VBox(5);
+        Label feeLabel = new Label("Entry Fees");
+        feeLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
+        TextField feeField = new TextField();
+        feeField.setPrefHeight(40);
+        feeField.setStyle("-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: lightgray;");
+        feeField.setPromptText("Enter amount");
+        feeBox.getChildren().addAll(feeLabel, feeField);
+
+        // Old Age Title
+        VBox titleBox = new VBox(5);
+        Label titleLabel = new Label("Old Age Title");
+        titleLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
+        TextField titleField = new TextField();
+        titleField.setPrefHeight(40);
+        titleField.setStyle("-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: lightgray;");
+        titleField.setPromptText("Enter old age home title");
+        titleBox.getChildren().addAll(titleLabel, titleField);
+
+        formGrid.add(feeBox, 0, 3);
+        formGrid.add(titleBox, 1, 3);
 
         section.getChildren().addAll(formGrid);
         return section;
@@ -372,4 +410,3 @@ public class OldAgeDetails extends Application {
         return box;
     }
 }
-
