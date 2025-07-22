@@ -26,6 +26,9 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class HomePage {
+
+        OldAgeHomeList oldAgeList = new OldAgeHomeList();
+
       Scene HomeScene, EventScene,fundraisescene;
         Stage HomeStage;
 
@@ -505,6 +508,11 @@ public class HomePage {
                 Text nav3 = new Text("OLD AGE");
                 nav3.setFill(Color.WHITE);
                 nav3.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+                nav3.setOnMouseClicked(event -> {
+                        initOldAgeList();
+                        HomeStage.setScene(oldAgeList.OldAgeHomeList_Scene);
+                });
+
                 Text nav4 = new Text("EVENTS");
                 nav4.setOnMouseClicked(event -> {
                         initialize();
@@ -557,9 +565,15 @@ public class HomePage {
                 fund.setFundraisescene(fundraisescene);
         }
 
+        private void initOldAgeList(){
+                oldAgeList.setOldAgeHomeList_Stage(HomeStage);
+                oldAgeList.OldAgeHomeList_Scene = new Scene(oldAgeList.getOldAgeHomeListPane(this::handlebtn), 1000, 800);
+                oldAgeList.setOldAgeHomeList_Scene(oldAgeList.OldAgeHomeList_Scene);
+        }
+
         private void handlebtn() {
                 HomeStage.setScene(HomeScene);
-            }
+        }
 
 
     
