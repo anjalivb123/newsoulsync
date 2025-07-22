@@ -1,11 +1,10 @@
 //package com.pranjal.Home;
 
 // public class OrphanageDetails {
-    
+
 // }
 
-
- package com.meshminds.View;
+package com.meshminds.View;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -18,13 +17,16 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
-public class OrphanageDetails extends Application {
+public class OrphanageDetails {
 
-    @Override
-    public void start(Stage primaryStage) {
-
-        primaryStage.setTitle("Orphanage Profile Setup");
+    public ScrollPane getOrphanageDetailsPane() {
         VBox main = new VBox(20);
         main.setPadding(new Insets(20));
         main.setStyle("-fx-background-color: rgba(250, 242, 242, 1);");
@@ -33,9 +35,8 @@ public class OrphanageDetails extends Application {
                 createAdditionalDetailsSection(),
                 createFacilitiesSection(),
                 createGallerySection(),
-                //createReviewSection(),
-                createEventsSection()
-        );
+                // createReviewSection(),
+                createEventsSection());
 
         HBox main_Hb = new HBox(main);
         main_Hb.setAlignment(Pos.TOP_CENTER);
@@ -46,9 +47,7 @@ public class OrphanageDetails extends Application {
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
-        Scene scene = new Scene(scrollPane, 800, 800);
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        return scrollPane;
     }
 
     private VBox createAdditionalDetailsSection() {
@@ -100,7 +99,7 @@ public class OrphanageDetails extends Application {
         grid.add(orgDescBox, 0, 1, 2, 1);
 
         VBox missionBox = new VBox(5);
-        //missionBox.setStyle("-fx-border-radius: 10; -fx-background-radius: 10");
+        // missionBox.setStyle("-fx-border-radius: 10; -fx-background-radius: 10");
         Label missionLabel = new Label("Organization Mission");
         missionLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
         TextArea missionArea = new TextArea();
@@ -117,8 +116,10 @@ public class OrphanageDetails extends Application {
         submitBtn.setPrefHeight(40);
         editBtn.setPrefWidth(120);
         editBtn.setPrefHeight(40);
-        submitBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
-        editBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        submitBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        editBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
 
         HBox btnBox = new HBox(10, editBtn, submitBtn);
         btnBox.setAlignment(Pos.CENTER_RIGHT);
@@ -141,7 +142,8 @@ public class OrphanageDetails extends Application {
         for (int i = 0; i < 2; i++) {
             VBox facilityCard = new VBox(10);
             facilityCard.setPrefSize(200, 250);
-            facilityCard.setStyle("-fx-background-color: white; -fx-border-color: rgba(224, 224, 224, 1); -fx-border-radius: 10; -fx-background-radius: 10;");
+            facilityCard.setStyle(
+                    "-fx-background-color: white; -fx-border-color: rgba(224, 224, 224, 1); -fx-border-radius: 10; -fx-background-radius: 10;");
             facilityCard.setPadding(new Insets(10));
             facilityCard.setAlignment(Pos.TOP_CENTER);
 
@@ -162,8 +164,9 @@ public class OrphanageDetails extends Application {
             nameBox.getChildren().addAll(nameLabel, facilityName);
 
             Button uploadBtn = new Button("Upload Image");
-            uploadBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
-            //uploadBtn.setMaxWidth(Double.MAX_VALUE);
+            uploadBtn.setStyle(
+                    "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+            // uploadBtn.setMaxWidth(Double.MAX_VALUE);
             uploadBtn.setMaxWidth(120);
             uploadBtn.setPrefHeight(40);
 
@@ -172,7 +175,8 @@ public class OrphanageDetails extends Application {
         }
 
         Button addFacilityBtn = new Button("+ Add Facility");
-        addFacilityBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        addFacilityBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
         addFacilityBtn.setMaxWidth(120);
         addFacilityBtn.setPrefHeight(40);
 
@@ -214,7 +218,8 @@ public class OrphanageDetails extends Application {
         }
 
         Button uploadGalleryBtn = new Button("+ Upload Image");
-        uploadGalleryBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        uploadGalleryBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
         uploadGalleryBtn.setMaxWidth(120);
         uploadGalleryBtn.setPrefHeight(40);
 
@@ -225,67 +230,6 @@ public class OrphanageDetails extends Application {
         section.getChildren().addAll(galleryContainer, uploadBtnContainer);
         return section;
     }
-
-    // private VBox createReviewSection() {
-    //     VBox section = createSectionBox("User Reviews");
-    //     section.setAlignment(Pos.CENTER_LEFT);
-
-    //     GridPane reviewForm = new GridPane();
-    //     reviewForm.setHgap(20);
-    //     reviewForm.setVgap(15);
-    //     reviewForm.setPadding(new Insets(10));
-
-    //     ColumnConstraints col1 = new ColumnConstraints();
-    //     col1.setPercentWidth(50);
-    //     ColumnConstraints col2 = new ColumnConstraints();
-    //     col2.setPercentWidth(50);
-    //     reviewForm.getColumnConstraints().addAll(col1, col2);
-
-    //     VBox nameBox = new VBox(5);
-    //     Label nameLabel = new Label("Reviewer Name");
-    //     nameLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
-    //     TextField nameField = new TextField();
-    //     nameField.setPrefHeight(40);
-    //     nameField.setStyle("-fx-border-radius: 10; -fx-background-radius: 10");
-    //     nameField.setPromptText("Enter reviewer name");
-    //     nameBox.getChildren().addAll(nameLabel, nameField);
-
-    //     VBox uploadBox = new VBox(5);
-    //     Label uploadLabel = new Label("Reviewer Image");
-    //     uploadLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
-    //     Button uploadBtn = new Button("Upload Image");
-    //     uploadBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
-    //     //uploadBtn.setMaxWidth(Double.MAX_VALUE);
-    //     uploadBtn.setMaxWidth(120);
-    //     uploadBtn.setPrefHeight(40);
-    //     uploadBox.getChildren().addAll(uploadLabel, uploadBtn);
-
-    //     reviewForm.add(nameBox, 0, 0);
-    //     reviewForm.add(uploadBox, 1, 0);
-
-    //     VBox messageBox = new VBox(5);
-    //     Label messageLabel = new Label("Review Message");
-    //     messageLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold;");
-    //     TextArea messageArea = new TextArea();
-    //     messageArea.setPromptText("Enter review message...");
-    //     messageArea.setPrefRowCount(3);
-    //     messageArea.setStyle("-fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: lightgray;");
-    //     messageBox.getChildren().addAll(messageLabel, messageArea);
-
-    //     reviewForm.add(messageBox, 0, 1, 2, 1);
-
-    //     Button addReviewBtn = new Button("+ Add Review");
-    //     addReviewBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
-    //     addReviewBtn.setMaxWidth(120);
-    //     addReviewBtn.setPrefHeight(40);
-
-    //     HBox buttonRow = new HBox(addReviewBtn);
-    //     buttonRow.setAlignment(Pos.CENTER_LEFT);
-    //     buttonRow.setPadding(new Insets(5, 0, 10, 0));
-
-    //     section.getChildren().addAll(reviewForm, buttonRow);
-    //     return section;
-    // }
 
     private VBox createEventsSection() {
         VBox section = createSectionBox("Add Upcoming Events");
@@ -335,10 +279,12 @@ public class OrphanageDetails extends Application {
         HBox actionBtns = new HBox(10);
         Button addEventBtn = new Button("Add Event");
         Button deleteEventBtn = new Button("Delete Event");
-        addEventBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        addEventBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
         addEventBtn.setMaxWidth(120);
         addEventBtn.setPrefHeight(40);
-        deleteEventBtn.setStyle("-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
+        deleteEventBtn.setStyle(
+                "-fx-background-color: rgba(193,34,105,1); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10;");
         deleteEventBtn.setMaxWidth(120);
         deleteEventBtn.setPrefHeight(40);
         actionBtns.getChildren().addAll(addEventBtn, deleteEventBtn);
@@ -379,4 +325,3 @@ public class OrphanageDetails extends Application {
         return box;
     }
 }
-
