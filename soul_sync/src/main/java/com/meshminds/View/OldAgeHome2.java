@@ -19,8 +19,7 @@ import javafx.stage.Stage;
 
 public class OldAgeHome2 {
 
-    HomePage homePage =  new HomePage();
-
+Navbar navbar = new Navbar();
     Stage oldAgeHome2_Stage;
     Scene oldAgeHome2_Scene, admissionForm_Scene;
 
@@ -40,7 +39,7 @@ public class OldAgeHome2 {
 
     public ScrollPane getContent() {
 
-        HBox navBar = homePage.createNavbar();
+        HBox navBar = navbar.createNavbar();
 
         VBox cardBox = new VBox(10);
         cardBox.getChildren().addAll(

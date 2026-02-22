@@ -1,9 +1,18 @@
-
-// package com.pranjal.Home;
-
 package com.meshminds.View;
 
-import javafx.application.Application;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import com.google.cloud.firestore.QueryDocumentSnapshot;
+import com.meshminds.Configuration.Initialization;
+import com.meshminds.Controller.Dataservice;
+
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -14,336 +23,73 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
-public class RequestUI extends Application {
+public class RequestUI {
+    Scene RequestScene, LoginPageScene;
+    Stage RequestStage;
 
-    private GridPane cardGrid;
-    private BorderPane bp;
-    // DashBoard dash = new DashBoard();
+    public void setRequestScene(Scene requestScene) {
+        RequestScene = requestScene;
+    }
 
-    // Sample data for orphanages
-    private final String[][] orphanageData = {
-            { "Shishu MAndir", "123 Sinhgad Street, Pune, India", "Pending Verification" },
-            { "Anandashram", "456 Rajwada, Delhi, India", "Pending Verification" },
-            { "Vasalya Bhavan", "789 Garden Nagar, Banglore, India", "Verified" },
-            { "Nirmalashram", "321 Bandra, Mumbai, India", "Pending Verification" },
-    };
+    public void setRequestStage(Stage requestStage) {
+        this.RequestStage = requestStage;
+    }
 
-    // Sample data for old age homes
-    private final String[][] oldAgeHomeData = {
-            { "Shanti Niketan", "789 PCMC, Pune, India", "Verified" },
-            { "Peaceful Senior Living", "654 UB City , Banglore, India", "Documents Missing" },
-            { "Elder Nest", "432 Anna Street, Chennai, India", "Pending Verification" }
-    };
+    BorderPane bp; // Main layout for RequestUI content
+    GridPane cardGrid; // Grid to hold the organization cards
+    List<QueryDocumentSnapshot> getdatalist; // Stores fetched organization data
 
-    @Override
-    public void start(Stage primaryStage) {
+    Dataservice initialization = new Dataservice(); // Instance of your Initialization class
 
-        // VBox root = new VBox(20);
-        // root.setPadding(new Insets(20));
+    // --- Filter states (instance variables) ---
+    private String currentCategoryFilter = "All"; // Default: Show all categories
+    private String currentStatusFilter = "All";   // Default: Show all statuses
 
-        // class where you created createSidebar()
-
+    public VBox createscene(Runnable back) {
         bp = new BorderPane();
         bp.setLeft(createSidebar());
-        bp.setCenter(createUI());
 
-        // Title
-        // Label title = new Label("Request Management");
-        // title.setFont(Font.font("Arial", 24));
-        // Label subtitle = new Label("Manage orphanage and old age home registration requests");
-        // subtitle.setFont(Font.font("Arial", 14));
-        // subtitle.setTextFill(Color.GRAY);
+        refreshOrganizationData(); // Initial data load and UI creation
 
-        //VBox headingBox = new VBox(20, title, subtitle);
-
-        // HBox categoryBox = new HBox(15); // spacing between buttons
-        // categoryBox.setPadding(new Insets(10, 0, 10, 0));
-
-       
-       
-        // ToggleGroup categoryToggle = new ToggleGroup();
-
-        // ToggleButton orphanageBtn = new ToggleButton("Orphanage");
-        // orphanageBtn.setToggleGroup(categoryToggle);
-        // orphanageBtn.setFocusTraversable(false);
-        // orphanageBtn.setSelected(true); // default selected
-
-        // ToggleButton oldAgeBtn = new ToggleButton("Old Age Home");
-        // oldAgeBtn.setToggleGroup(categoryToggle);
-        // oldAgeBtn.setFocusTraversable(false);
-
-
-
-        // Optional Styling
-        // String commonStyle = "-fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 6 14;";
-        // orphanageBtn.setStyle(commonStyle);
-        // oldAgeBtn.setStyle(commonStyle);
-
-        //categoryBox.getChildren().addAll(orphanageBtn, oldAgeBtn);
-
-        // HBox categyBox = new HBox(20, orphanageBtn, oldAgeBtn);
-        // categyBox.setPadding(new Insets(10, 0, 10, 0));
-        // // HBox hb = new HBox(30); // method returns HBox with buttons
-        // root.getChildren().add(categyBox);
-
-        // Tab Buttons
-        // HBox tabBox = new HBox(30);
-        // ToggleGroup toggleGroup = new ToggleGroup();
-        // ToggleButton allBtn = new ToggleButton("All Requests");
-        // allBtn.setFocusTraversable(false);
-        // ToggleButton pendingBtn = new ToggleButton("Pending Requests");
-        // pendingBtn.setFocusTraversable(false);
-        // ToggleButton acceptedBtn = new ToggleButton("Accepted Requests");
-        // acceptedBtn.setFocusTraversable(false);
-
-        // allBtn.setToggleGroup(toggleGroup);
-        // pendingBtn.setToggleGroup(toggleGroup);
-        // acceptedBtn.setToggleGroup(toggleGroup);
-        // allBtn.setSelected(true);
-
-        // tabBox.getChildren().addAll(allBtn, pendingBtn, acceptedBtn);
-
-        // Cards Layout
-        // GridPane cardGrid = new GridPane();
-        // cardGrid = new GridPane();
-        // cardGrid.setHgap(30);
-        // cardGrid.setVgap(40);
-        // cardGrid.setPadding(new Insets(20));
-
-        // // Sample card data
-        // String[][] data = {
-        //         { "Shishu MAndir", "123 Oak Street, Springfield, IL 62701", "Verified" },
-        //         { "Anandashram", "456 Pine Avenue, Chicago, IL 60614", "Pending Verification" },
-        //         { "Vasalya Bhavan", "789 Maple Drive, Peoria, IL 61814", "Verified" },
-        //         { "Nirmalashram", "321 Elm Street, Rockford, IL 61107", "Pending Verification" },
-        //         { "BalGruh", "654 Cedar Lane, Aurora, IL 60508", "Documents Missing" },
-        //         { "Premalay", "987 Birch Road, Joliet, IL 60435", "Verified" }
-        // };
-
-        // // Generate Cards
-        // for (int i = 0; i < data.length; i++) {
-        //     VBox card = createCard(data[i][0], data[i][1], data[i][2]);
-        //     int col = i % 3;
-        //     int row = i / 3;
-        //     cardGrid.add(card, col, row);
-        // }
-
-        //root.getChildren().addAll(headingBox, categoryBox, tabBox, cardGrid);
-
-        // VBox vb = new VBox(10);
-        // vb.setPadding(new Insets(20));
-
-        // ... add headingBox, tabBox, cardGrid ...
-
-        //bp.setCenter(root);
-
-        // Set actions to switch between requests
-        // displayRequests(orphanageData);
-        // orphanageBtn.setOnAction(e -> displayRequests(orphanageData));
-        // oldAgeBtn.setOnAction(e -> displayRequests(oldAgeHomeData));
-
-        Scene scene = new Scene(bp, 1000, 700);
-        primaryStage.setScene(scene);
-        primaryStage.setTitle("Request Management");
-        primaryStage.show();
+        VBox vb = new VBox(bp);
+        return vb;
     }
 
-    private VBox createUI() {
-
-        VBox root = new VBox(20);
-        root.setPadding(new Insets(20));
-
-        Label title = new Label("Request Management");
-        title.setFont(Font.font("Arial", 24));
-        Label subtitle = new Label("Manage orphanage and old age home registration requests");
-        subtitle.setFont(Font.font("Arial", 14));
-        subtitle.setTextFill(Color.GRAY);
-
-        VBox headingBox = new VBox(20, title, subtitle);
-
-        HBox categoryBox = new HBox(15); // spacing between buttons
-        categoryBox.setPadding(new Insets(10, 0, 10, 0));
-
-        ToggleGroup categoryToggle = new ToggleGroup();
-
-        ToggleButton orphanageBtn = new ToggleButton("Orphanage");
-        orphanageBtn.setToggleGroup(categoryToggle);
-        orphanageBtn.setFocusTraversable(false);
-        orphanageBtn.setSelected(true); // default selected
-        orphanageBtn.setOnAction(e ->{
-            displayRequests(orphanageData);
-        });
-
-        ToggleButton oldAgeBtn = new ToggleButton("Old Age Home");
-        oldAgeBtn.setToggleGroup(categoryToggle);
-        orphanageBtn.setFocusTraversable(false);
-        orphanageBtn.setSelected(true); // default selected
-        orphanageBtn.setOnAction(e ->{
-            displayRequests(oldAgeHomeData);
-        });
-
-
-        // Optional Styling
-        String commonStyle = "-fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 6 14;";
-        orphanageBtn.setStyle(commonStyle);
-        oldAgeBtn.setStyle(commonStyle);
-
-        categoryBox.getChildren().addAll(orphanageBtn, oldAgeBtn);
-
-        HBox categyBox = new HBox(20, orphanageBtn, oldAgeBtn);
-        categyBox.setPadding(new Insets(10, 0, 10, 0));
-        // HBox hb = new HBox(30); // method returns HBox with buttons
-        root.getChildren().add(categyBox);
-
-        ToggleGroup categryToggle = new ToggleGroup();
-
-        ToggleButton orphanagBtn = new ToggleButton("Orphanage");
-        orphanagBtn.setToggleGroup(categryToggle);
-        orphanagBtn.setFocusTraversable(false);
-        orphanagBtn.setSelected(true); // default selected
-
-        ToggleButton oldAgBtn = new ToggleButton("Old Age Home");
-        oldAgBtn.setToggleGroup(categryToggle);
-
-        
-        // // Set actions to switch between requests
-        // displayRequests(orphanageData);
-        // orphanagBtn.setOnAction(e -> displayRequests(orphanageData));
-        // oldAgBtn.setOnAction(e -> displayRequests(oldAgeHomeData));
-
-
-        // Tab Buttons
-        HBox tabBox = new HBox(30);
-        ToggleGroup toggleGroup = new ToggleGroup();
-        ToggleButton allBtn = new ToggleButton("All Requests");
-        allBtn.setFocusTraversable(false);
-        ToggleButton pendingBtn = new ToggleButton("Pending Requests");
-        pendingBtn.setFocusTraversable(false);
-        ToggleButton acceptedBtn = new ToggleButton("Accepted Requests");
-        acceptedBtn.setFocusTraversable(false);
-
-        allBtn.setToggleGroup(toggleGroup);
-        pendingBtn.setToggleGroup(toggleGroup);
-        acceptedBtn.setToggleGroup(toggleGroup);
-        allBtn.setSelected(true);
-
-        tabBox.getChildren().addAll(allBtn, pendingBtn, acceptedBtn);
-
-        // Cards Layout
-        // GridPane cardGrid = new GridPane();
-        cardGrid = new GridPane();
-        cardGrid.setHgap(30);
-        cardGrid.setVgap(40);
-        cardGrid.setPadding(new Insets(20));
-
-        // Sample card data
-        String[][] data = {
-                { "Shishu MAndir", "123 Oak Street, Springfield, IL 62701", "Verified" },
-                { "Anandashram", "456 Pine Avenue, Chicago, IL 60614", "Pending Verification" },
-                { "Vasalya Bhavan", "789 Maple Drive, Peoria, IL 61814", "Verified" },
-                { "Nirmalashram", "321 Elm Street, Rockford, IL 61107", "Pending Verification" },
-                { "BalGruh", "654 Cedar Lane, Aurora, IL 60508", "Documents Missing" },
-                { "Premalay", "987 Birch Road, Joliet, IL 60435", "Verified" }
-        };
-
-        // Generate Cards
-        for (int i = 0; i < data.length; i++) {
-            VBox card = createCard(data[i][0], data[i][1], data[i][2]);
-            int col = i % 3;
-            int row = i / 3;
-            cardGrid.add(card, col, row);
-        }
-
-        root.getChildren().addAll(headingBox, categoryBox, tabBox, cardGrid);
-
-          // Set actions to switch between requests
-        displayRequests(orphanageData);
-        orphanagBtn.setOnAction(e -> displayRequests(orphanageData));
-        oldAgBtn.setOnAction(e -> displayRequests(oldAgeHomeData));
-
-
-
-        return root;
-        
-    }
-
-
-
-    private VBox createCard(String name, String address, String status) {
-        Label nameLabel = new Label(name);
-        nameLabel.setFont(Font.font("Arial", 16));
-        nameLabel.setStyle("-fx-font-weight: bold;");
-
-        Label addressLabel = new Label("📍 " + address);
-        addressLabel.setTextFill(Color.GRAY);
-
-        Label statusLabel = new Label("• " + status);
-        if (status.toLowerCase().contains("verified")) {
-            statusLabel.setTextFill(Color.GREEN);
-        } else if (status.toLowerCase().contains("pending")) {
-            statusLabel.setTextFill(Color.ORANGE);
-        } else {
-            statusLabel.setTextFill(Color.RED);
-        }
-
-        HBox btnBox = new HBox(10);
-        btnBox.setAlignment(Pos.CENTER_RIGHT);
-
-        Button acceptBtn = new Button("Accept");
-        acceptBtn.setStyle("-fx-background-color: #2ca530ff;\r\n" +
-                "    -fx-text-fill: white;\r\n" +
-                "    -fx-background-radius: 6;\r\n" +
-                "    -fx-padding: 6 16;\r\n" +
-                "    -fx-font-size: 13px;\r\n" +
-                "    -fx-cursor: hand;");
-        Button rejectBtn = new Button("Reject");
-        rejectBtn.setStyle("-fx-background-color: #c73b31ff;\r\n" +
-                "    -fx-text-fill: white;\r\n" +
-                "    -fx-background-radius: 6;\r\n" +
-                "    -fx-padding: 6 16;\r\n" +
-                "    -fx-font-size: 13px;\r\n" +
-                "    -fx-cursor: hand;");
-        btnBox.getChildren().addAll(acceptBtn, rejectBtn);
-
-        VBox card = new VBox(15, nameLabel, addressLabel, statusLabel, btnBox);
-        card.setPadding(new Insets(15));
-        card.setStyle(
-                "-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-background-radius: 8; -fx-border-radius: 8;");
-        card.setPrefWidth(300);
-        card.setEffect(new javafx.scene.effect.DropShadow(5, Color.rgb(200, 200, 200, 0.3)));
-
-        return card;
-    }
-
-    void displayRequests(String[][] data) {
-        cardGrid.getChildren().clear();
-        for (int i = 0; i < data.length; i++) {
-            VBox card = createCard(data[i][0], data[i][1], data[i][2]);
-            int col = i % 3;
-            int row = i / 3;
-            cardGrid.add(card, col, row);
+    // Helper method to fetch data and then update the UI
+    private void refreshOrganizationData() {
+        try {
+            getdatalist = initialization.getAllData("Organization"); // Fetch all organizations
+            bp.setCenter(createMainContentArea()); // Create/re-create main content with fresh data
+        } catch (InterruptedException | ExecutionException e) {
+            e.printStackTrace();
+            Label errorLabel = new Label("Failed to load organization data: " + e.getMessage() +
+                                        "\nEnsure Firebase is initialized correctly and network is available.");
+            errorLabel.setTextFill(Color.RED);
+            VBox errorBox = new VBox(20, errorLabel);
+            errorBox.setAlignment(Pos.CENTER);
+            errorBox.setPadding(new Insets(50));
+            bp.setCenter(errorBox); // Display error in center
+        } catch (Exception e) { // Catch any other unexpected exceptions
+            e.printStackTrace();
+            Label errorLabel = new Label("An unexpected error occurred: " + e.getMessage());
+            errorLabel.setTextFill(Color.RED);
+            VBox errorBox = new VBox(20, errorLabel);
+            errorBox.setAlignment(Pos.CENTER);
+            errorBox.setPadding(new Insets(50));
+            bp.setCenter(errorBox); // Display error in center
         }
     }
 
-    // import javafx.geometry.Insets;
-    // import javafx.geometry.Pos;
-    // import javafx.scene.Scene;
-    // import javafx.scene.control.Label;
-    // import javafx.scene.layout.*;
-    // import javafx.scene.paint.Color;
-    // import javafx.scene.text.Font;
-    // import javafx.stage.Stage;
-
-    public VBox createSidebar() {
+    private VBox createSidebar() {
         VBox sidebar = new VBox(60);
         sidebar.setPadding(new Insets(30, 20, 20, 20));
         applySidebarStyles(sidebar);
         sidebar.setPrefWidth(260);
-        //sidebar.setStyle("-fx-background-color: #292929ff;");
+        sidebar.setPrefHeight(840);
 
         Label welcome = new Label("Welcome Admin");
         welcome.setTextFill(Color.WHITE);
-        welcome.setFont(Font.font("Arial",FontWeight.BOLD, 24));
+        welcome.setFont(Font.font("Arial", FontWeight.BOLD, 24));
 
         Button dashboardBtn = new Button("Dashboard");
         Button analyticsBtn = new Button("Analytics");
@@ -357,36 +103,338 @@ public class RequestUI extends Application {
         styleButton(settingsBtn);
         styleButton(logoutBtn);
 
-        // ⬇️ Sidebar Navigation Events
         dashboardBtn.setOnAction(e -> {
-            DashBoard dash = new DashBoard();
-            bp.setCenter(dash.createDashboard());  // 👈 Navigate to dashboard
+            AnalyticsUI dash = new AnalyticsUI(); // Assuming DashBoard class exists
+            bp.setCenter(dash.createAnalyticsPage());
         });
 
-        manageBtn.setOnAction(e ->{
-            RequestUI rui = new RequestUI();
-            bp.setCenter(rui.createUI());
+        // Set action for Management button to refresh data and display
+        manageBtn.setOnAction(e -> {
+            refreshOrganizationData(); // Re-fetch data and refresh UI
+        });
+
+        logoutBtn.setOnAction(e -> {
+            initLogin(); // Assuming initLogin and LoginPage exists
+            RequestStage.setScene(LoginPageScene);
         });
 
         settingsBtn.setOnAction(e -> {
-            DashBoard db = new DashBoard();
-            bp.setCenter(db.createSetting());
+            AnalyticsUI dash = new AnalyticsUI(); // Assuming DashBoard class exists
+            bp.setCenter(dash.createSetting());
         });
 
-        // VBox menuItems = new VBox(20);
-        // menuItems.setPadding(new Insets(20, 0, 0, 0));
-        // Label lb = new Label();
-        // applyNavItemStyles(lb);
-        // menuItems.getChildren().addAll(
-        //         createSidebarItem("Dashboard", "🏠", null),
-        //         createSidebarItem("Management", "🛠️", null),
-        //         createSidebarItem("Analytics", "📈", null),
-        //         createSidebarItem("Settings", "⚙️", null),
-        //         createSidebarItem("LogOut", null, null)
-        // );
-
-        sidebar.getChildren().addAll(welcome, dashboardBtn,analyticsBtn,manageBtn,settingsBtn,logoutBtn);
+        sidebar.getChildren().addAll(welcome, dashboardBtn, analyticsBtn, manageBtn, settingsBtn, logoutBtn);
         return sidebar;
+    }
+
+    private VBox createMainContentArea() {
+        VBox root = new VBox(20);
+        root.setPadding(new Insets(20));
+        VBox.setVgrow(root, Priority.ALWAYS); // Correct static access
+
+        Label title = new Label("Request Management");
+        title.setFont(Font.font("Arial", 24));
+        Label subtitle = new Label("Manage orphanage and old age home registration requests");
+        subtitle.setFont(Font.font("Arial", 14));
+        subtitle.setTextFill(Color.GRAY);
+
+        VBox headingBox = new VBox(20, title, subtitle);
+
+        // Category Buttons (Orphanage, Old Age Home)
+        HBox categoryBox = new HBox(15);
+        categoryBox.setPadding(new Insets(10, 0, 10, 0));
+        ToggleGroup categoryToggle = new ToggleGroup();
+
+        ToggleButton orphanageBtn = new ToggleButton("Orphanage");
+        orphanageBtn.setToggleGroup(categoryToggle);
+        orphanageBtn.setFocusTraversable(false);
+        
+        ToggleButton oldAgeBtn = new ToggleButton("Old Age Home");
+        oldAgeBtn.setToggleGroup(categoryToggle);
+        oldAgeBtn.setFocusTraversable(false);
+
+        // Styling for category buttons
+        String commonStyle = "-fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 6 14;";
+        orphanageBtn.setStyle(commonStyle);
+        oldAgeBtn.setStyle(commonStyle);
+
+        categoryBox.getChildren().addAll(orphanageBtn, oldAgeBtn);
+
+        // Tab Buttons (All, Pending, Accepted)
+        HBox tabBox = new HBox(30);
+        ToggleGroup statusToggleGroup = new ToggleGroup();
+
+        ToggleButton allBtn = new ToggleButton("All Requests");
+        allBtn.setToggleGroup(statusToggleGroup);
+        allBtn.setFocusTraversable(false);
+
+        ToggleButton pendingBtn = new ToggleButton("Pending Requests");
+        pendingBtn.setToggleGroup(statusToggleGroup);
+        pendingBtn.setFocusTraversable(false);
+
+        ToggleButton acceptedBtn = new ToggleButton("Accepted Requests");
+        acceptedBtn.setToggleGroup(statusToggleGroup);
+        acceptedBtn.setFocusTraversable(false);
+
+        // Set default selected buttons based on current filter states
+        if ("Orphanage".equals(currentCategoryFilter)) orphanageBtn.setSelected(true);
+        else if ("Old Age Home".equals(currentCategoryFilter)) oldAgeBtn.setSelected(true);
+
+        if ("All".equals(currentStatusFilter)) allBtn.setSelected(true);
+        else if ("Pending Verification".equals(currentStatusFilter)) pendingBtn.setSelected(true);
+        else if ("Verified".equals(currentStatusFilter)) acceptedBtn.setSelected(true);
+
+
+        // Set actions for Category Buttons
+        orphanageBtn.setOnAction(e -> {
+            currentCategoryFilter = "Orphanage";
+            displayRequests();
+        });
+        oldAgeBtn.setOnAction(e -> {
+            currentCategoryFilter = "Old Age Home";
+            displayRequests();
+        });
+
+        // Set actions for Status Buttons
+        allBtn.setOnAction(e -> {
+            currentStatusFilter = "All";
+            displayRequests();
+        });
+        pendingBtn.setOnAction(e -> {
+            currentStatusFilter = "Pending Verification";
+            displayRequests();
+        });
+        acceptedBtn.setOnAction(e -> {
+            currentStatusFilter = "Verified";
+            displayRequests();
+        });
+
+        tabBox.getChildren().addAll(allBtn, pendingBtn, acceptedBtn);
+
+        cardGrid = new GridPane();
+        cardGrid.setHgap(30);
+        cardGrid.setVgap(40);
+        cardGrid.setPadding(new Insets(20));
+        cardGrid.setAlignment(Pos.TOP_CENTER);
+
+        ScrollPane scrollPane = new ScrollPane(cardGrid);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setFitToHeight(true);
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollPane.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+        VBox.setVgrow(scrollPane, Priority.ALWAYS);
+
+        displayRequests(); // Initial display of requests based on current filters
+
+        root.getChildren().addAll(headingBox, categoryBox, tabBox, scrollPane);
+
+        return root;
+    }
+
+    // --- createCard Method (FIXES 1 & 2: acceptBtn/rejectBtn scope) ---
+    private VBox createCard(String orgId, String Orgname, String City, String OrgType, String ngoID, String Status, AtomicBoolean isRegistered) {
+        Label nameLabel = new Label(Orgname);
+        nameLabel.setFont(Font.font("Arial", 16));
+        nameLabel.setStyle("-fx-font-weight: bold;");
+
+        Label addressLabel = new Label("📍 " + City);
+        addressLabel.setTextFill(Color.GRAY);
+
+        Label typeLabel = new Label("Type: " + OrgType);
+        typeLabel.setTextFill(Color.GRAY);
+
+        Label NGOID = new Label("NGO ID: " + (ngoID != null && !ngoID.isEmpty() ? ngoID : "N/A"));
+        NGOID.setTextFill(Color.GRAY);
+
+        Label statusLabel = new Label("• " + Status);
+        if (Status != null) {
+            String lowerStatus = Status.toLowerCase();
+            if (lowerStatus.contains("verified") || lowerStatus.contains("accepted")) {
+                statusLabel.setTextFill(Color.GREEN);
+            } else if (lowerStatus.contains("pending")) {
+                statusLabel.setTextFill(Color.ORANGE);
+            } else { // For "Documents Missing", "Rejected", or any other status
+                statusLabel.setTextFill(Color.RED);
+            }
+        } else {
+            statusLabel.setTextFill(Color.GRAY); // Default color if status is null
+        }
+
+        Label registeredLabel = new Label("Registered on NGO Darpan: " + (isRegistered.get() ? "Yes" : "No"));
+        registeredLabel.setTextFill(isRegistered.get() ? Color.DARKGREEN : Color.DARKRED);
+
+        HBox btnBox = new HBox(10);
+        btnBox.setAlignment(Pos.CENTER_RIGHT);
+
+        // Declare buttons at the top of the method for correct scope (FIX 1 & 2)
+        Button acceptBtn = new Button("Accept");
+        Button rejectBtn = new Button("Reject");
+
+        acceptBtn.setStyle("-fx-background-color: #2ca530ff;\r\n" +
+                "    -fx-text-fill: white;\r\n" +
+                "    -fx-background-radius: 6;\r\n" +
+                "    -fx-padding: 6 16;\r\n" +
+                "    -fx-font-size: 13px;\r\n" +
+                "    -fx-cursor: hand;");
+
+        acceptBtn.setOnAction(e -> {
+    System.out.println("Accepted " + Orgname + " (ID: " + orgId + ")");
+    statusLabel.setText("• Verified");
+    statusLabel.setTextFill(Color.GREEN);
+    acceptBtn.setDisable(true);
+    rejectBtn.setDisable(true);
+
+    Map<String, Object> updates = new HashMap<>();
+    updates.put("Status", "Verified");
+    updates.put("isRegistered", true);
+
+    new Thread(() -> {
+        try {
+            initialization.updateDocumentFields("Organization", orgId, updates);
+            Platform.runLater(() -> {
+                showAlert(Alert.AlertType.INFORMATION, "Update Success",
+                        "Status updated", "The organization '" + Orgname + "' has been accepted.");
+
+                // ✅ Refresh the UI to move it to the "Accepted Requests" tab
+                refreshOrganizationData();
+            });
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            Platform.runLater(() -> {
+                showAlert(Alert.AlertType.ERROR, "Update Failed",
+                        "Database Error", "Failed to accept " + Orgname + ": " + ex.getMessage());
+                acceptBtn.setDisable(false);
+                rejectBtn.setDisable(false);
+            });
+        }
+    }).start();
+});
+
+
+
+        rejectBtn.setStyle("-fx-background-color: #c73b31ff;\r\n" +
+                "    -fx-text-fill: white;\r\n" +
+                "    -fx-background-radius: 6;\r\n" +
+                "    -fx-padding: 6 16;\r\n" +
+                "    -fx-font-size: 13px;\r\n" +
+                "    -fx-cursor: hand;");
+      // Inside RequestUI.java, within createCard method, inside rejectBtn.setOnAction
+
+rejectBtn.setOnAction(e -> {
+    System.out.println("Rejected " + Orgname + " (ID: " + orgId + ")"); // Already there, good for ID check
+    // --- NEW: Confirmation Alert for Reject ---
+    Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
+    confirmAlert.setTitle("Confirm Rejection");
+    confirmAlert.setHeaderText("Are you sure you want to reject this request?");
+    confirmAlert.setContentText("This action will delete the request for '" + Orgname + "' from the database."); // Clarify action
+    
+    confirmAlert.showAndWait().ifPresent(response -> {
+        if (response == ButtonType.OK) {
+            // User confirmed rejection, proceed with deletion
+            statusLabel.setText("• Rejected");
+            statusLabel.setTextFill(Color.RED);
+            acceptBtn.setDisable(true);
+            rejectBtn.setDisable(true);
+
+            new Thread(() -> { // Run Firestore deletion in background thread
+                try {
+                    initialization.deleteDocument("Organization", orgId); // Call the delete method
+                    Platform.runLater(() -> {
+                        showAlert(Alert.AlertType.INFORMATION, "Deletion Success",
+                                "Request Deleted", "The request for '" + Orgname + "' has been rejected and deleted.");
+                        refreshOrganizationData(); // Refresh the entire list after deletion
+                    });
+                } catch (Exception ex) {
+                    ex.printStackTrace(); // This will print the full stack trace if deletion fails
+                    Platform.runLater(() -> {
+                        showAlert(Alert.AlertType.ERROR, "Deletion Failed",
+                                "Database Error", "Failed to delete " + Orgname + ": " + ex.getMessage() + "\nCheck console for details."); // Inform user to check console
+                        // Re-enable buttons if deletion failed
+                        acceptBtn.setDisable(false);
+                        rejectBtn.setDisable(false);
+                    });
+                }
+            }).start();
+        } else {
+            System.out.println("Rejection cancelled for " + Orgname);
+        }
+    });
+});
+
+        // Only show Accept/Reject buttons if status is Pending
+        if ("Pending Verification".equalsIgnoreCase(Status)) {
+            btnBox.getChildren().addAll(acceptBtn, rejectBtn);
+        } else {
+            Label actionCompletedLabel = new Label("Action: " + Status);
+            actionCompletedLabel.setFont(Font.font("Arial", 12));
+            actionCompletedLabel.setTextFill(Color.DARKGRAY);
+            btnBox.getChildren().add(actionCompletedLabel);
+        }
+
+        VBox card = new VBox(10, nameLabel, typeLabel, addressLabel, NGOID, registeredLabel, statusLabel, new Spacer(),
+                btnBox);
+        card.setPadding(new Insets(15));
+        card.setStyle(
+                "-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-background-radius: 8; -fx-border-radius: 8;");
+        card.setPrefWidth(300);
+        card.setMinHeight(200);
+        card.setEffect(new javafx.scene.effect.DropShadow(5, Color.rgb(200, 200, 200, 0.3)));
+
+        return card;
+    }
+
+    // Displays requests based on the fetched data and current filters
+    void displayRequests() {
+        cardGrid.getChildren().clear(); // Clear existing cards
+
+        if (getdatalist == null || getdatalist.isEmpty()) {
+            Label noDataLabel = new Label("No organization requests found.");
+            noDataLabel.setFont(Font.font("Arial", 16));
+            cardGrid.add(noDataLabel, 0, 0);
+            return;
+        }
+
+        int col = 0;
+        int row = 0;
+        boolean cardsAdded = false;
+
+        for (QueryDocumentSnapshot document : getdatalist) {
+            String orgId = document.getId();
+            String orgName = document.getString("Orgname");
+            String city = document.getString("City");
+            String organizationType = document.getString("Organazation Type");
+            String ngoID = document.getString("NGO ID");
+            String status = document.getString("Status") != null ? document.getString("Status") : "Pending Verification";
+            Boolean isRegisterBoolean = document.getBoolean("isRegistered");
+            AtomicBoolean isRegistered = new AtomicBoolean(isRegisterBoolean != null ? isRegisterBoolean : false);
+
+
+            // --- Apply category filter ---
+            boolean matchesCategory = currentCategoryFilter.equals("All") || currentCategoryFilter.equals(organizationType);
+
+            // --- Apply status filter (FIX: Use equalsIgnoreCase for status comparison) ---
+            boolean matchesStatus = currentStatusFilter.equals("All") || currentStatusFilter.equalsIgnoreCase(status); // FIX HERE!
+
+            if (matchesCategory && matchesStatus) {
+                VBox card = createCard(orgId, orgName, city, organizationType, ngoID, status, isRegistered);
+                cardGrid.add(card, col, row);
+                cardsAdded = true;
+
+                col++;
+                if (col == 3) {
+                    col = 0;
+                    row++;
+                }
+            }
+        }
+
+        if (!cardsAdded) {
+            Label noFilteredDataLabel = new Label("No requests matching current filters.");
+            noFilteredDataLabel.setFont(Font.font("Arial", 16));
+            noFilteredDataLabel.setTextFill(Color.GRAY);
+            cardGrid.add(noFilteredDataLabel, 0, 0);
+        }
     }
 
     private void styleButton(Button btn) {
@@ -394,151 +442,36 @@ public class RequestUI extends Application {
         btn.setFont(Font.font("Arial", FontWeight.BOLD, 20));
         btn.setStyle("-fx-background-color: #000000ff; -fx-text-fill: white;");
     }
-     
-    //-fx-background-color: #393E46;
-    // public VBox createSidebar() {
-    // VBox sidebar = new VBox(30); // spacing between items
-    // sidebar.setPadding(new Insets(30, 10, 10, 20));
-    // sidebar.setPrefWidth(230);
-    // sidebar.setStyle("-fx-background-color: #000000;"); // Black background
-
-    // // Title
-    // Label welcome = new Label("Welcome Admin");
-    // welcome.setTextFill(Color.WHITE);
-    // welcome.setFont(Font.font("Arial", 20));
-
-    // // Menu items
-    // VBox menuItems = new VBox(40);
-    // menuItems.setPadding(new Insets(40, 0, 0, 0));
-
-    // DashBoard dash = new DashBoard();
-    // //dash.getDashboardPage();
-
-    // menuItems.getChildren().addAll(
-    // createSidebarItem("Dashboard", "🏠", () ->
-    // bp.setCenter(dash.getDashboardPage())),
-    // createSidebarItem("Management", "🛠️", () ->
-    // bp.setCenter(dash.getDashboardPage())),
-    // createSidebarItem("Analytics", "📈", () ->
-    // bp.setCenter(dash.getDashboardPage())),
-    // createSidebarItem("Settings", "⚙️", () ->
-    // bp.setCenter(dash.getDashboardPage())),
-    // createSidebarItem("Logout", "", () -> System.exit(0)) // or navigate to login
-    // );
-
-    // sidebar.getChildren().addAll(welcome, menuItems);
-    // return sidebar;
-    // }
-
-    // private HBox createSidebarItem(String text, String emoji, Runnable onClick) {
-    //     // Label iconPlaceholder = new Label("🔹"); // Use emoji or image icon if needed
-    //     // iconPlaceholder.setTextFill(Color.WHITE);
-    //     // iconPlaceholder.setFont(Font.font(24));
-
-    //     Label iconLabel = new Label(emoji);
-    //     iconLabel.setTextFill(Color.WHITE);
-    //     iconLabel.setFont(Font.font(20));
-
-    //     Label label = new Label(text);
-    //     label.setTextFill(Color.WHITE);
-    //     label.setFont(Font.font("Arial", 18));
-
-    //     HBox item = new HBox(10, iconLabel, label);
-    //     item.setAlignment(Pos.CENTER_LEFT);
-
-    //     item.setOnMouseClicked(e -> onClick.run()); // Add click event
-    //     item.setStyle("-fx-cursor: hand;");
-    //     return item;
-    // }
-
-    // private HBox createSidebarItem(String text, String emoji, Runnable onClick) {
-    // Label iconLabel = new Label(emoji);
-    // iconLabel.setTextFill(Color.WHITE);
-    // iconLabel.setFont(Font.font(20));
-
-    // Label label = new Label(text);
-    // label.setTextFill(Color.WHITE);
-    // label.setFont(Font.font("Arial", 18));
-
-    // HBox item = new HBox(10, iconLabel, label);
-    // item.setAlignment(Pos.CENTER_LEFT);
-
-    // item.setOnMouseClicked(e -> onClick.run()); // Add click event
-    // item.setStyle("-fx-cursor: hand;"); // Makes it look clickable
-
-    // return item;
-    // }
-
-    // private HBox createSidebarItem(String text, String emoji, Runnable onClick) {
-    // Label iconLabel = new Label(emoji);
-    // iconLabel.setTextFill(Color.WHITE);
-    // iconLabel.setFont(Font.font(20));
-
-    // Label label = new Label(text);
-    // label.setTextFill(Color.WHITE);
-    // label.setFont(Font.font("Arial", 18));
-
-    // HBox item = new HBox(10, iconLabel, label);
-    // item.setAlignment(Pos.CENTER_LEFT);
-    // item.setPadding(new Insets(10));
-
-    // item.setOnMouseClicked(event -> onClick.run());
-
-    // return item;
-    // }
-
-    // public void start(Stage stage) {
-    // BorderPane root = new BorderPane();
-    // root.setLeft(createSidebar());
-
-    // Scene scene = new Scene(root, 800, 600);
-    // stage.setScene(scene);
-    // stage.setTitle("Admin Sidebar UI");
-    // stage.show();
-    // }
-
-    // private VBox createDashboardPage() {
-    //     DashBoard dash = new DashBoard();
-    //     VBox box = new VBox(new Label("📊 Dashboard Page"));
-    //     box.setAlignment(Pos.CENTER);
-    //     box.setPadding(new Insets(40));
-    //     return box;
-    // }
-
-    // private VBox createManagementPage() {
-    // VBox box = new VBox(new Label("🛠️ Management Page"));
-    // box.setAlignment(Pos.CENTER);
-    // box.setPadding(new Insets(40));
-    // return box;
-    // }
-
-    // private VBox createAnalyticsPage() {
-    // VBox box = new VBox(new Label("📈 Analytics Page"));
-    // box.setAlignment(Pos.CENTER);
-    // box.setPadding(new Insets(40));
-    // return box;
-    // }
-
-    // private VBox createSettingsPage() {
-    // VBox box = new VBox(new Label("⚙️ Settings Page"));
-    // box.setAlignment(Pos.CENTER);
-    // box.setPadding(new Insets(40));
-    // return box;
-    // }
 
     private void applySidebarStyles(VBox sidebar) {
-        sidebar.setStyle("-fx-background-color: #060707ff;" + // Black background
-                "-fx-background-radius: 0 10px 10px 0;"); // Rounded right corners
+        sidebar.setStyle("-fx-background-color: #060707ff;" +
+                "-fx-background-radius: 0 10px 10px 0;");
     }
 
-    // private void applyNavItemStyles(Label label) {
-    //     label.setFont(Font.font("System", 16)); // Default system font, 16px
-    //     label.setTextFill(Color.WHITE);
-    //     label.setPadding(new Insets(8, 15, 8, 15));
-    //     label.setStyle("-fx-background-radius: 8px;");
-    //     // Add hover effect using event handlers
-    //     label.setOnMouseEntered(e -> label.setStyle("-fx-background-color: #374151; -fx-background-radius: 8px;"));
-    //     label.setOnMouseExited(e -> label.setStyle("-fx-background-color: transparent; -fx-background-radius: 8px;"));
-    // }
+    private void showAlert(Alert.AlertType type, String title, String header, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+    
+    private void initLogin() {
+        LoginPage loginPage = new LoginPage();
+        loginPage.setLoginPageStage(RequestStage);
+        try {
+            loginPage.start(RequestStage);
+            LoginPageScene = RequestStage.getScene(); // Get the scene after it's set by LoginPage.start
+            loginPage.setLoginPageScene(LoginPageScene);
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Login Error", "Failed to load login page", e.getMessage());
+        }
+    }
 
+    private static class Spacer extends Region {
+        public Spacer() {
+            VBox.setVgrow(this, Priority.ALWAYS);
+        }
+    }
 }

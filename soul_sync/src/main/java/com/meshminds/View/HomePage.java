@@ -8,6 +8,8 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -27,10 +29,11 @@ import javafx.util.Duration;
 
 public class HomePage {
 
-        OldAgeHomeList oldAgeList = new OldAgeHomeList();
+        // Navbar nav = new Navbar();
 
-      Scene HomeScene, EventScene,fundraisescene;
+        Scene HomeScene, EventScene, fundraisescene, OldAgeHomeList_Scene, orphanCard_Scene;
         Stage HomeStage;
+        Runnable handleback;
 
         public void setHomeScene(Scene homeScene) {
                 this.HomeScene = homeScene;
@@ -40,9 +43,12 @@ public class HomePage {
                 this.HomeStage = homeStage;
         }
 
-        public ScrollPane createScene(Runnable back) {
+        public ScrollPane createScene() {
+                Navbar nav = new Navbar();
+                nav.setNavBar_Stage(HomeStage); // ✅ Crucial to avoid NullPointerException
+                HBox NAV = nav.createNavbar();
 
-                HBox NAV = createNavbar();
+                // HBox NAV = nav.createNavbar();
 
                 Image image = new Image("assets\\Images\\Homepage\\old age.png");
                 ImageView imageView = new ImageView(image);
@@ -57,7 +63,8 @@ public class HomePage {
                 animatedText.setFont(Font.font("Inter", FontWeight.BOLD, 40));
 
                 VBox textContainer = new VBox(animatedText);
-                //textContainer.setPadding(new Insets(20, 0, 0, 20)); // Add padding from top-left
+                // textContainer.setPadding(new Insets(20, 0, 0, 20)); // Add padding from
+                // top-left
                 StackPane.setAlignment(textContainer, Pos.TOP_LEFT); // Align VBox in StackPane
 
                 // StackPane with image and text
@@ -145,6 +152,7 @@ public class HomePage {
 
                 sliderTimeline.getKeyFrames().addAll(
                                 new KeyFrame(Duration.seconds(2), e -> {
+                                        
                                         StackPane current = posters.get(currentIndex[0]);
                                         current.setVisible(false);
 
@@ -164,7 +172,7 @@ public class HomePage {
                 // Events
 
                 Text event = new Text(" Events");
-                event.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 30));
+               event.setFont(Font.font("Georgia", FontWeight.BOLD, 30));
 
                 HBox cardContainer = new HBox(20);
                 cardContainer.setPadding(new Insets(30));
@@ -190,7 +198,7 @@ public class HomePage {
                 // What we provide
 
                 Text Service = new Text(" Why To Choose Us?");
-                Service.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 30));
+                Service.setFont(Font.font("Georgia", FontWeight.BOLD, 30));
                 // Service.setTextAlignment(TextAlignment.CENTER);
                 GridPane grid = new GridPane();
                 grid.setPadding(new Insets(80));
@@ -200,7 +208,7 @@ public class HomePage {
 
                 // Images
                 String[] imagePaths = {
-                                "assets\\Images\\Homepage\\care.png",
+                                "assets\\Images\\Homepage\\care1.png",
                                 "assets\\Images\\Homepage\\healthfacility.png",
                                 "assets\\Images\\Homepage\\quality.png",
                                 "assets\\Images\\Homepage\\consultation.png",
@@ -495,86 +503,100 @@ public class HomePage {
                 return label;
         }
 
-        HBox createNavbar() {
-                Text nav1 = new Text("HOME");
-                nav1.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-                nav1.setFill(Color.WHITE);
+        // HBox createNavbar() {
+        // Text nav1 = new Text("HOME");
+        // nav1.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        // nav1.setFill(Color.WHITE);
 
-                Text nav2 = new Text("ORPHANAGE");
-                nav2.setFill(Color.WHITE);
+        // Text nav2 = new Text("ORPHANAGE");
+        // nav2.setFill(Color.WHITE);
 
-                nav2.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        // nav2.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        // nav2.setOnMouseClicked(e -> {
+        // initOrphanCard();
+        // HomeStage.setScene(orphanCard_Scene);
 
-                Text nav3 = new Text("OLD AGE");
-                nav3.setFill(Color.WHITE);
-                nav3.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-                nav3.setOnMouseClicked(event -> {
-                        initOldAgeList();
-                        HomeStage.setScene(oldAgeList.OldAgeHomeList_Scene);
-                });
+        // });
 
-                Text nav4 = new Text("EVENTS");
-                nav4.setOnMouseClicked(event -> {
-                        initialize();
-                        HomeStage.setScene(EventScene);
-                });
+        // Text nav3 = new Text("OLD AGE");
+        // nav3.setFill(Color.WHITE);
+        // nav3.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        // nav3.setOnMouseClicked(event -> {
+        // initOldAgeList();
+        // HomeStage.setScene(OldAgeHomeList_Scene);
+        // });
 
-                nav4.setFill(Color.WHITE);
-                nav4.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-                Text nav5 = new Text("FUNDS RAISE");
-                nav5.setFill(Color.WHITE);
-                nav5.setOnMouseClicked(event -> {
-                        initialize1();
-                        HomeStage.setScene(fundraisescene);
-                });
-                nav5.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-                Text nav6 = new Text("ABOUT US");
-                nav6.setFill(Color.WHITE);
-                nav6.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-                Text nav7 = new Text("SETTINGS");
-                nav7.setFill(Color.WHITE);
-                nav7.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-                HBox NAVR = new HBox(30, nav1, nav2, nav3, nav4, nav5, nav6, nav7);
-                NAVR.setAlignment(Pos.CENTER_RIGHT);
+        // Text nav4 = new Text("EVENTS");
+        // nav4.setOnMouseClicked(event -> {
+        // initialize();
+        // HomeStage.setScene(EventScene);
+        // });
 
-                // NAVR.setAlignment(Pos.CENTER);
+        // nav4.setFill(Color.WHITE);
+        // nav4.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        // Text nav5 = new Text("FUNDS RAISE");
+        // nav5.setFill(Color.WHITE);
+        // nav5.setOnMouseClicked(event -> {
+        // initialize1();
+        // HomeStage.setScene(fundraisescene);
+        // });
+        // nav5.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        // Text nav6 = new Text("ABOUT US");
+        // nav6.setFill(Color.WHITE);
+        // nav6.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        // Text nav7 = new Text("SETTINGS");
+        // nav7.setFill(Color.WHITE);
+        // nav7.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        // HBox NAVR = new HBox(30, nav1, nav2, nav3, nav4, nav5, nav6, nav7);
+        // NAVR.setAlignment(Pos.CENTER_RIGHT);
 
-                // logo hbox
-                VBox ib = new VBox(5);
-                Image logo = new Image("assets\\Images\\Homepage\\logo.png");
-                ImageView imgv = new ImageView(logo);
-                imgv.setFitWidth(100);
-                imgv.setFitHeight(100);
-                ib.getChildren().addAll(imgv);
-                ib.setVisible(true);
-                HBox logo1 = new HBox(600, ib, NAVR);// MAIN NAV BAR hBOX
-                logo1.setStyle("-fx-background-color: rgba(207, 89, 169, 1)");
-                return logo1;
-        }
+        // // NAVR.setAlignment(Pos.CENTER);
+
+        // // logo hbox
+        // VBox ib = new VBox(5);
+        // Image logo = new Image("assets\Images\Homepage\logo.png");
+        // ImageView imgv = new ImageView(logo);
+        // imgv.setFitWidth(100);
+        // imgv.setFitHeight(100);
+        // ib.getChildren().addAll(imgv);
+        // ib.setVisible(true);
+        // HBox logo1 = new HBox(600, ib, NAVR);// MAIN NAV BAR hBOX
+        // logo1.setStyle("-fx-background-color: rgba(207, 89, 169, 1)");
+        // return logo1;
+        // }
 
         private void initialize() {
                 Events event = new Events();
                 event.setEventstage(HomeStage);
-                EventScene = new Scene(event.createScene(this::handlebtn), 500, 500);
+                EventScene = new Scene(event.createScene(handleback), 500, 500);
                 event.setEventScene(EventScene);
         }
+
         private void initialize1() {
                 FundRaise fund = new FundRaise();
                 fund.setFundraisestage(HomeStage);
-                fundraisescene = new Scene(fund.createscene(this::handlebtn), 500, 500);
+                fundraisescene = new Scene(fund.createscene(handleback), 500, 500);
                 fund.setFundraisescene(fundraisescene);
         }
 
-        private void initOldAgeList(){
+        private void initOldAgeList() {
+                OldAgeHomeList oldAgeList = new OldAgeHomeList();
                 oldAgeList.setOldAgeHomeList_Stage(HomeStage);
-                oldAgeList.OldAgeHomeList_Scene = new Scene(oldAgeList.getOldAgeHomeListPane(this::handlebtn), 1000, 800);
-                oldAgeList.setOldAgeHomeList_Scene(oldAgeList.OldAgeHomeList_Scene);
+                OldAgeHomeList_Scene = new Scene(oldAgeList.getOldAgeHomeListPane(), 1000, 800);
+                oldAgeList.setOldAgeHomeList_Scene(OldAgeHomeList_Scene);
+        }
+
+        private void initOrphanCard() {
+                OrphanCards orphanCard = new OrphanCards();
+                orphanCard.setOrphanCard_Stage(HomeStage);
+                orphanCard_Scene = new Scene(orphanCard.getOrphanCardsPane(), 1000, 800);
+                orphanCard.setOrphanCard_Scene(orphanCard_Scene);
         }
 
         private void handlebtn() {
                 HomeStage.setScene(HomeScene);
         }
 
+        
 
-    
 }

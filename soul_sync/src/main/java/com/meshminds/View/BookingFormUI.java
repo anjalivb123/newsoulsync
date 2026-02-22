@@ -10,6 +10,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderStroke;
 import javafx.scene.layout.BorderStrokeStyle;
@@ -23,19 +24,17 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
-public class BookingFormUI { Scene BookingScene;
+public class BookingFormUI {
+    Scene BookingScene;
     Stage BookingStage;
-    
 
     public void setBookingScene(Scene bookingScene) {
         BookingScene = bookingScene;
     }
 
-
     public void setBookingStage(Stage bookingStage) {
         BookingStage = bookingStage;
     }
-
 
     public VBox createUI(Runnable back) {
         // Main container
@@ -46,7 +45,7 @@ public class BookingFormUI { Scene BookingScene;
         // Title
         Label title = new Label("Book Your Visit");
         title.setFont(Font.font("Arial", FontWeight.BOLD, 24));
-        title.setTextFill(Color.rgb(187, 6, 130));
+        title.setTextFill(Color.rgb(250, 169, 169));
 
         // Instruction
         Label instruction = new Label("Please fill out the form below to schedule your visit");
@@ -73,9 +72,8 @@ public class BookingFormUI { Scene BookingScene;
         Label typeLabel1 = new Label("Select Organization");
 
         ComboBox<String> typeCombo1 = new ComboBox<>();
-typeCombo1.getItems().addAll("Orphanage1", "Old Age 1", "Orphanage2", "Old Age 2");
-typeCombo1.setPromptText("Select Orphanage or Old Age Home");
-
+        typeCombo1.getItems().addAll("Orphanage1", "Old Age 1", "Orphanage2", "Old Age 2");
+        typeCombo1.setPromptText("Select Orphanage or Old Age Home");
 
         // Number of People
         Label peopleLabel = new Label("Total No. of People");
@@ -86,7 +84,7 @@ typeCombo1.setPromptText("Select Orphanage or Old Age Home");
         // Proof Upload
         Label proofLabel = new Label("Proof Upload");
         Button uploadProofBtn = new Button("Click to upload ID proof");
-        uploadProofBtn.setStyle("-fx-background-color: #e0e0e0;");
+        uploadProofBtn.setStyle("-fx-background-color: rgba(250, 169, 169, 1);");
         Label proofFileLabel = new Label("Choose File");
         proofFileLabel.setTextFill(Color.GRAY);
 
@@ -100,13 +98,14 @@ typeCombo1.setPromptText("Select Orphanage or Old Age Home");
                 "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM");
         timeCombo.setPromptText("Select time");
 
-        
-
         // Buttons
         HBox buttonBox = new HBox(20);
         Button cancelBtn = new Button("Cancel");
+        cancelBtn.setBackground(Background.fill(Color.rgb(250, 169, 169)));
+        
         Button submitBtn = new Button("Submit Booking");
-        submitBtn.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white;");
+        submitBtn.setBackground(Background.fill(Color.rgb(250, 169, 169)));
+        submitBtn.setStyle("-fx-text-fill: white;");
         buttonBox.getChildren().addAll(cancelBtn, submitBtn);
         cancelBtn.setOnAction((EventHandler<ActionEvent>) new EventHandler<ActionEvent>() {
 
@@ -114,7 +113,7 @@ typeCombo1.setPromptText("Select Orphanage or Old Age Home");
             public void handle(ActionEvent arg0) {
                 back.run();
             }
-            
+
         });
 
         // Footer note
@@ -127,42 +126,33 @@ typeCombo1.setPromptText("Select Orphanage or Old Age Home");
         formGrid.add(nameField, 1, 0);
         formGrid.add(typeLabel, 0, 1);
         formGrid.add(typeCombo, 1, 1);
-        formGrid.add(typeLabel1,0,2);
-        formGrid.add(typeCombo1,1,2);
+        formGrid.add(typeLabel1, 0, 2);
+        formGrid.add(typeCombo1, 1, 2);
         formGrid.add(peopleLabel, 0, 3);
         formGrid.add(peopleField, 1, 3);
         formGrid.add(proofLabel, 0, 4);
-        formGrid.add(uploadProofBtn, 1,4);
-        formGrid.add(proofFileLabel, 1,5);
+        formGrid.add(uploadProofBtn, 1, 4);
+        formGrid.add(proofFileLabel, 1, 5);
         formGrid.add(dateLabel, 0, 6);
         formGrid.add(datePicker, 1, 6);
         formGrid.add(timeLabel, 0, 7);
         formGrid.add(timeCombo, 1, 7);
-    
-        formGrid.add(buttonBox, 0,8);
+
+        formGrid.add(buttonBox, 0, 8);
         formGrid.setAlignment(Pos.CENTER);
-        
-        
-        mainContainer.getChildren().addAll(title, instruction, formGrid,footerNote);
+
+        mainContainer.getChildren().addAll(title, instruction, formGrid, footerNote);
         mainContainer.setMaxHeight(500);
         mainContainer.setMaxWidth(300);
         mainContainer.setAlignment(Pos.CENTER);
-        
-mainContainer.setBorder(new Border(new BorderStroke(
-    Color.HOTPINK,
-    BorderStrokeStyle.SOLID,
-    new CornerRadii(10),
-    new BorderWidths(2)
-)));
 
-
-        
-       
+        mainContainer.setBorder(new Border(new BorderStroke(
+                Color.HOTPINK,
+                BorderStrokeStyle.SOLID,
+                new CornerRadii(10),
+                new BorderWidths(2))));
 
         return mainContainer;
     }
 
-
-
-    
 }
