@@ -1,0 +1,9 @@
+# Maven build
+target/
+
+# Firebase secret file
+soul_sync/src/main/resources/Firebase.json
+
+# IDE
+.vscode/
+.idea/
